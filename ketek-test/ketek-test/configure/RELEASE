@@ -1,0 +1,32 @@
+#------------------------------------------------------------
+# RELEASE - areaDetector Ketek IOC configuration
+#------------------------------------------------------------
+
+EPICS_BASE = /workspace/epics/base
+
+# Core modules
+ASYN       = /workspace/epics/modules/asyn
+BUSY       = /workspace/epics/modules/busy
+CALC       = /workspace/epics/modules/calc
+SSCAN      = /workspace/epics/modules/sscan
+MOTOR      = /workspace/epics/modules/motor
+#SNCSEQ     = /usr/lib/epics/modules/seq
+
+# areaDetector meta-tree
+AREA_DETECTOR = /workspace/epics/modules/areaDetector
+
+# Individual AD modules (used internally by areaDetector)
+ADCORE     = $(AREA_DETECTOR)/ADCore
+ADSUPPORT  = $(AREA_DETECTOR)/ADSupport
+#KETEK can be set to the installed module path; default to this tree
+KETEK     = $(TOP)
+MCA        = /workspace/epics/modules/mca
+
+# Include areaDetector RELEASE definitions for consistency
+-include $(AREA_DETECTOR)/configure/RELEASE_PRODS.local
+
+# Optional local overrides
+-include $(TOP)/../RELEASE.local
+-include $(TOP)/../RELEASE.$(EPICS_HOST_ARCH).local
+-include $(TOP)/configure/RELEASE.local
+
